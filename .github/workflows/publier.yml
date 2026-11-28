@@ -1,0 +1,67 @@
+# Collecte les resultats sur MySportU, regenere la page et la publie sur
+# GitHub Pages. Si la collecte echoue, rien n'est publie : la page deja en
+# ligne reste telle quelle.
+#
+# Aucun secret n'est necessaire : pas de jeton a creer, a stocker ou a proteger.
+name: Actualiser et publier le tableau
+
+on:
+  schedule:
+    # Heures en UTC, volontairement hors des heures rondes (moins de retard).
+    # 05:17 UTC = 06:17 a Paris l'hiver, 07:17 l'ete.
+    - cron: "17 5 * * *"
+    # 21:47 UTC = 22:47 a Paris l'hiver, 23:47 l'ete : apres les matchs du soir.
+    - cron: "47 21 * * *"
+  # Bouton « Run workflow » dans l'onglet Actions, pour actualiser a la demande.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - volley_dashboard.py
+      - modele_tableau.html
+      - .github/workflows/publier.yml
+
+# Par defaut, les taches ne peuvent que lire le depot.
+permissions:
+  contents: read
+
+# Une seule publication a la fois ; une publication en cours n'est pas coupee.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions officielles GitHub, figees sur un commit precis (et non sur une
+      # etiquette, qui peut etre deplacee).
+      - name: Recuperer le depot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Collecter les donnees et generer la page
+        run: python3 volley_dashboard.py --no-open --sortie site/index.html
+
+      - name: Preparer le site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Seule cette tache a le droit de publier.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne
+        id: deploiement
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

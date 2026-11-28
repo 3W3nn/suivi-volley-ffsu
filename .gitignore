@@ -1,0 +1,13 @@
+# Reglages locaux de l'assistant et fichiers de travail : jamais publies
+.claude/
+__pycache__/
+*.pyc
+_test_*.html
+_essai_*.html
+.env
+.env.*
+
+# Fichiers regeneres a chaque collecte : inutile de les versionner
+tableau_volley.html
+donnees_volley.json
+site/

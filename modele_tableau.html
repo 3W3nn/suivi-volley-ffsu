@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Politique de securite calculee par le script a chaque generation : seuls le
+     script et la feuille de style de cette page peuvent s'executer. -->
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<!-- Page reservee a l'equipe : pas d'indexation par les moteurs de recherche,
+     et aucune adresse d'origine transmise aux sites vers lesquels on clique. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Volley FFSU · Tableau de bord</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f2ee;
+  --surface: #ffffff;
+  --surface-2: #f7f6f2;
+  --line: #e3e1d9;
+  --line-2: #efede7;
+  --ink: #15171b;
+  --ink-2: #4b4e55;
+  --ink-3: #7b7e85;
+  --bandeau: #15171b;
+  --bandeau-ink: #f4f3ef;
+  --bandeau-muet: #a3a5aa;
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --accent-bg: #e8f1fc;
+  --nous: #eb6834;
+  --nous-ink: #b3431a;
+  --nous-bg: #fdf0e8;
+  --win-bg: #e1f3e1;
+  --win-ink: #006300;
+  --loss-bg: #fbe5e5;
+  --loss-ink: #a82626;
+  --warn-bg: #fdf1d3;
+  --warn-ink: #7a5200;
+  --piste: #e9e7e0;
+  --ombre: 0 1px 2px rgba(20, 22, 26, .04), 0 6px 20px rgba(20, 22, 26, .05);
+  --rayon: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0e10;
+    --surface: #17181b;
+    --surface-2: #1e2024;
+    --line: #2b2d32;
+    --line-2: #232529;
+    --ink: #f1f0ec;
+    --ink-2: #c2c2bc;
+    --ink-3: #8e9095;
+    --bandeau: #17181b;
+    --bandeau-ink: #f1f0ec;
+    --bandeau-muet: #8e9095;
+    --accent: #3987e5;
+    --accent-ink: #86b6ef;
+    --accent-bg: rgba(57, 135, 229, .16);
+    --nous: #d95926;
+    --nous-ink: #f19a72;
+    --nous-bg: rgba(217, 89, 38, .16);
+    --win-bg: rgba(12, 163, 12, .2);
+    --win-ink: #74d474;
+    --loss-bg: rgba(208, 59, 59, .22);
+    --loss-ink: #f29393;
+    --warn-bg: rgba(250, 178, 25, .16);
+    --warn-ink: #f4c55a;
+    --piste: #2b2d32;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .3);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0e10;
+  --surface: #17181b;
+  --surface-2: #1e2024;
+  --line: #2b2d32;
+  --line-2: #232529;
+  --ink: #f1f0ec;
+  --ink-2: #c2c2bc;
+  --ink-3: #8e9095;
+  --bandeau: #17181b;
+  --bandeau-ink: #f1f0ec;
+  --bandeau-muet: #8e9095;
+  --accent: #3987e5;
+  --accent-ink: #86b6ef;
+  --accent-bg: rgba(57, 135, 229, .16);
+  --nous: #d95926;
+  --nous-ink: #f19a72;
+  --nous-bg: rgba(217, 89, 38, .16);
+  --win-bg: rgba(12, 163, 12, .2);
+  --win-ink: #74d474;
+  --loss-bg: rgba(208, 59, 59, .22);
+  --loss-ink: #f29393;
+  --warn-bg: rgba(250, 178, 25, .16);
+  --warn-ink: #f4c55a;
+  --piste: #2b2d32;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+svg { display: block; }
+.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.num { font-variant-numeric: tabular-nums; }
+.muet { color: var(--ink-3); }
+.mb { margin-bottom: 16px; }
+.mt { margin-top: 16px; }
+.petit { font-size: 14px; }
+.sep { margin: 16px 0 8px; }
+
+/* ---------- Bandeau ---------- */
+.bandeau { position: sticky; top: 0; z-index: 30; background: var(--bandeau); color: var(--bandeau-ink); border-bottom: 1px solid var(--line); }
+.bandeau .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.marque { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.marque > span:last-child { min-width: 0; }
+.marque .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--nous); color: #fff; display: grid; place-items: center; flex: none; }
+.marque .logo .ic { width: 22px; height: 22px; stroke-width: 1.6; }
+.marque b { display: block; font-size: 15px; letter-spacing: .01em; white-space: nowrap; }
+.marque small { display: block; color: var(--bandeau-muet); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.onglets { display: flex; gap: 4px; margin-left: 12px; }
+.onglets button { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; color: var(--bandeau-muet); font-weight: 600; font-size: 14px; }
+.onglets button:hover { color: var(--bandeau-ink); background: rgba(255, 255, 255, .07); }
+.onglets button[aria-current="page"] { background: var(--bandeau-ink); color: var(--bandeau); }
+.bandeau .espace { flex: 1; }
+.maj { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--bandeau-muet); white-space: nowrap; }
+.maj i { width: 8px; height: 8px; border-radius: 50%; background: #2fbf4a; flex: none; }
+.maj.vieux i { background: #fab219; }
+.rond { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--bandeau-muet); flex: none; }
+.rond:hover { background: rgba(255, 255, 255, .08); color: var(--bandeau-ink); }
+
+/* ---------- Navigation mobile ---------- */
+.nav-bas { display: none; }
+
+/* ---------- Mise en page ---------- */
+main { padding: 22px 0 56px; }
+.entete-vue { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.entete-vue h1 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+.entete-vue p { color: var(--ink-2); margin-top: 2px; }
+.avis { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; margin-bottom: 16px; }
+.avis .ic { margin-top: 1px; }
+.avis b { font-weight: 700; }
+details.avis { display: block; }
+details.avis summary { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; list-style: none; }
+details.avis summary::-webkit-details-marker { display: none; }
+details.avis summary u { white-space: nowrap; font-weight: 650; }
+details.avis[open] summary u { display: none; }
+details.avis ul { margin: 10px 0 8px 28px; padding: 0; list-style: none; display: grid; gap: 4px; font-weight: 600; }
+details.avis p { margin-left: 28px; }
+
+.carte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 18px; min-width: 0; }
+.carte > header { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.carte h2 { font-size: 16px; line-height: 1.3; }
+.carte h2 small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-3); }
+.etiquette { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.note { font-size: 12.5px; color: var(--ink-3); margin-top: 12px; }
+.grille { display: grid; gap: 16px; }
+.heros { grid-template-columns: 1fr 1.25fr 1fr; margin-bottom: 16px; }
+.deux { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; margin-bottom: 16px; }
+.pile { display: grid; gap: 16px; }
+.section { margin-top: 28px; }
+.section > h2 { font-size: 18px; margin-bottom: 4px; }
+.section > p { color: var(--ink-2); margin-bottom: 14px; font-size: 14px; }
+.poules { grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); align-items: start; }
+
+/* ---------- Tuiles du haut ---------- */
+.tuile { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.tuile.nous { border-top: 3px solid var(--nous); }
+.rang-geant { display: flex; align-items: baseline; gap: 6px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.rang-geant .n { font-size: 60px; }
+.rang-geant .n sup { font-size: .36em; font-weight: 700; letter-spacing: 0; vertical-align: top; position: relative; top: .3em; margin-left: 2px; line-height: 1; }
+.rang-geant .sur { font-size: 20px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.faits { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink-2); font-size: 14px; }
+.faits b { color: var(--ink); font-weight: 700; }
+.lecture { font-size: 13.5px; color: var(--ink-2); border-top: 1px solid var(--line-2); padding-top: 10px; margin-top: auto; }
+.grand-match { display: grid; gap: 10px; }
+.quand-fort { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.quand-fort span { font-weight: 600; color: var(--ink-3); font-size: 15px; letter-spacing: 0; }
+.adversaire { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); width: 100%; text-align: left; }
+.adversaire:hover { background: var(--accent-bg); }
+.adversaire .qui { min-width: 0; flex: 1; }
+.adversaire .qui b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adversaire .qui span { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.adversaire .ic { color: var(--ink-3); }
+.ligne-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--ink-2); }
+.ligne-meta .ic { width: 15px; height: 15px; color: var(--ink-3); }
+.ligne-meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.score-geant { display: flex; align-items: baseline; gap: 10px; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.02em; }
+.score-geant small { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+
+/* ---------- Pastilles ---------- */
+.puce { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.puce.nous { background: var(--nous-bg); color: var(--nous-ink); }
+.puce.v { background: var(--win-bg); color: var(--win-ink); }
+.puce.d { background: var(--loss-bg); color: var(--loss-ink); }
+.puce.att { background: var(--warn-bg); color: var(--warn-ink); }
+.puce.bleu { background: var(--accent-bg); color: var(--accent-ink); }
+.forme { display: inline-flex; gap: 3px; vertical-align: middle; }
+.fc { width: 19px; height: 19px; border-radius: 5px; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; }
+.fc.v { background: var(--win-bg); color: var(--win-ink); }
+.fc.d { background: var(--loss-bg); color: var(--loss-ink); }
+.av { position: relative; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; display: inline-grid; place-items: center; overflow: hidden; flex: none; }
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.av.g { width: 44px; height: 44px; border-radius: 12px; font-size: 13px; }
+.av.p { width: 22px; height: 22px; border-radius: 6px; font-size: 9px; }
+
+/* ---------- Segments et filtres ---------- */
+.segments { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
+.segments button { padding: 6px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.segments button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.filtres { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.recherche { position: relative; flex: 1 1 220px; max-width: 340px; }
+.recherche .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.recherche input { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 8px 36px; }
+.recherche input::placeholder { color: var(--ink-3); }
+
+/* ---------- Tableaux de classement ---------- */
+.defile { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -18px; padding: 0 18px; }
+.tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tab th { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); text-align: right; padding: 0 8px 8px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.tab td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.tab tbody tr:last-child td { border-bottom: 0; }
+.tab .c-rang { text-align: center; width: 30px; padding-left: 4px; padding-right: 4px; color: var(--ink-2); font-weight: 700; }
+.tab .c-eq { text-align: left; width: 99%; max-width: 0; }
+.tab .c-pts { font-weight: 800; font-size: 15.5px; color: var(--ink); }
+.tab th.c-pts { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.tab .c-forme { text-align: left; padding-left: 14px; }
+.tab .c-ind { text-align: left; padding-left: 14px; }
+.tab tbody tr { cursor: pointer; }
+.tab tbody tr:hover td { background: var(--surface-2); }
+.tab tr.nous td { background: var(--nous-bg); }
+.tab tr.nous td:first-child { box-shadow: inset 3px 0 0 var(--nous); }
+.tab tr.nous:hover td { background: var(--nous-bg); }
+.tab tr.terne td { opacity: .35; }
+.eq { display: flex; align-items: center; gap: 10px; min-width: 0; text-align: left; width: 100%; }
+.eq .txt { min-width: 0; flex: 1; }
+.eq .nom { display: flex; gap: 5px; min-width: 0; font-weight: 650; white-space: nowrap; }
+.eq .nom .nt { overflow: hidden; text-overflow: ellipsis; }
+.eq .nom .nn { flex: none; }
+.eq .sous { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eq .sous .lib { overflow: hidden; text-overflow: ellipsis; }
+.plus { color: var(--win-ink); }
+.moins { color: var(--loss-ink); }
+.jauge { display: inline-flex; align-items: center; gap: 8px; }
+.jauge .piste { width: 64px; height: 6px; border-radius: 3px; background: var(--piste); overflow: hidden; }
+.jauge .piste i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.jauge.nous .piste i { background: var(--nous); }
+.jauge b { font-weight: 700; min-width: 20px; text-align: right; }
+.fiab { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.fiab i { width: 3px; border-radius: 1px; background: var(--piste); }
+.fiab i:nth-child(1) { height: 4px; } .fiab i:nth-child(2) { height: 7px; } .fiab i:nth-child(3) { height: 10px; }
+.fiab i.on { background: var(--ink-3); }
+.tab.compact td { padding: 7px 5px; font-size: 14px; }
+.tab.compact th { padding: 0 5px 6px; }
+.tab.compact td.c-pts { font-size: 14.5px; }
+.tab.compact .eq { gap: 8px; }
+.v-ppm { display: none; }
+
+/* ---------- Grille des confrontations ---------- */
+.matrice { border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; }
+.matrice th { font-size: 11.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .03em; padding: 0 2px 4px; text-align: center; white-space: nowrap; }
+.matrice th.lig { text-align: left; padding: 0 10px 0 0; position: sticky; left: 0; background: var(--surface); z-index: 1; font-size: 13.5px; color: var(--ink); letter-spacing: 0; max-width: 190px; }
+.matrice th.lig button { display: flex; align-items: center; gap: 8px; max-width: 100%; }
+.matrice th.lig span.n { overflow: hidden; text-overflow: ellipsis; font-weight: 650; }
+.matrice th.nous, .matrice th.lig.nous span.n { color: var(--nous-ink); }
+.matrice td { min-width: 54px; height: 38px; border-radius: 7px; text-align: center; font-size: 13.5px; font-weight: 700; background: var(--surface-2); color: var(--ink-3); padding: 2px 4px; line-height: 1.15; white-space: nowrap; }
+.matrice td.c-v { background: var(--win-bg); color: var(--win-ink); }
+.matrice td.c-d { background: var(--loss-bg); color: var(--loss-ink); }
+.matrice td.c-venir { font-weight: 500; font-size: 12px; }
+.matrice td.c-att { background: var(--warn-bg); color: var(--warn-ink); }
+.matrice td.c-soi { background: transparent; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-top: 12px; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 14px; height: 14px; border-radius: 4px; background: var(--surface-2); display: inline-block; }
+.legende i.v { background: var(--win-bg); } .legende i.d { background: var(--loss-bg); } .legende i.att { background: var(--warn-bg); }
+
+/* ---------- Lignes de match ---------- */
+.matchs { display: grid; }
+.m { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+.m:last-child { border-bottom: 0; padding-bottom: 0; }
+.m:first-child { padding-top: 0; }
+.m-quand { grid-row: span 2; font-size: 12.5px; color: var(--ink-3); line-height: 1.3; padding-top: 2px; }
+.m-quand b { display: block; color: var(--ink); font-size: 13.5px; font-weight: 700; }
+.m-eqs { display: grid; gap: 4px; min-width: 0; }
+.m-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.m-l .nomb { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; text-align: left; }
+.m-l .nomb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-l .nomb:hover span { text-decoration: underline; }
+.m-l.perd .nomb span, .m-l.perd .sc { color: var(--ink-3); font-weight: 400; }
+.m-l.gagne .nomb span { font-weight: 700; }
+.m-l .moi { color: var(--nous-ink); }
+.m-l .sc { font-weight: 800; font-size: 15.5px; min-width: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.m-meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+.m-meta > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.m-meta .ic { width: 13px; height: 13px; }
+.m.nous { position: relative; }
+.m.nous::before { content: ""; position: absolute; left: -18px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--nous); }
+.jour { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 8px; }
+.jour:first-child { margin-top: 0; }
+.jour h2 { font-size: 15px; }
+.jour h2::first-letter, .quand-fort::first-letter { text-transform: uppercase; }
+.jour span { font-size: 13px; color: var(--ink-3); }
+.vide { text-align: center; color: var(--ink-3); padding: 28px 12px; font-size: 14px; }
+.lien { color: var(--accent-ink); font-weight: 650; font-size: 13.5px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.lien:hover { text-decoration: underline; }
+.lien .ic { width: 15px; height: 15px; }
+
+/* ---------- France ---------- */
+.chiffres { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--ink-2); font-size: 14px; }
+.chiffres b { color: var(--ink); font-size: 17px; font-weight: 800; margin-right: 4px; }
+.comp-titre { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin: 30px 0 12px; }
+.comp-titre h2 { font-size: 18px; }
+.comp-titre span { color: var(--ink-3); font-size: 13px; }
+.avenir-phases { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+details.aide { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+details.aide summary { cursor: pointer; color: var(--accent-ink); font-weight: 650; width: fit-content; }
+details.aide p { margin-top: 8px; max-width: 70ch; }
+
+/* ---------- Fiche equipe ---------- */
+dialog.fiche { border: 0; padding: 0; margin: 0 0 0 auto; width: min(480px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; background: var(--page); color: var(--ink); box-shadow: -12px 0 40px rgba(0, 0, 0, .18); }
+dialog.fiche::backdrop { background: rgba(10, 12, 16, .5); }
+dialog.fiche[open] { animation: glisse .18s ease-out; }
+@keyframes glisse { from { transform: translateX(24px); opacity: 0; } }
+.fiche-in { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.fiche-tete { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+.fiche-tete .t { min-width: 0; flex: 1; }
+.fiche-tete h2 { font-size: 18px; line-height: 1.2; }
+.fiche-tete p { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fermer { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); flex: none; }
+.fermer:hover { background: var(--line); }
+.fiche-corps { padding: 16px; display: grid; gap: 14px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 9px; min-width: 0; }
+.stat b { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+.stat span { font-size: 11.5px; color: var(--ink-3); }
+.fiche .carte { padding: 14px; box-shadow: none; }
+.fiche .m.nous::before { left: -14px; }
+.communs { width: 100%; border-collapse: collapse; font-size: 14px; }
+.communs th { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding: 0 6px 6px; text-align: center; }
+.communs th:first-child { text-align: left; padding-left: 0; }
+.communs td { padding: 7px 6px; border-top: 1px solid var(--line-2); text-align: center; }
+.communs td:first-child { text-align: left; padding-left: 0; max-width: 0; width: 99%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+
+/* ---------- Bulle d'aide ---------- */
+#bulle { position: fixed; z-index: 100; max-width: 260px; background: var(--ink); color: var(--page); font-size: 12.5px; line-height: 1.35; padding: 6px 9px; border-radius: 8px; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+#bulle[hidden] { display: none; }
+
+footer.pied { color: var(--ink-3); font-size: 12.5px; padding: 0 0 24px; }
+footer.pied a { color: inherit; }
+
+@media (min-width: 720px) { .m-only { display: none !important; } }
+
+/* ---------- Tablette et petites fenetres ---------- */
+@media (max-width: 1120px) {
+  .deux { grid-template-columns: 1fr; }
+  .deux > .pile { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (max-width: 980px) {
+  .heros { grid-template-columns: 1fr 1fr; }
+  .heros .tuile:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Telephone ---------- */
+@media (max-width: 719px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 14px; }
+  .bandeau .wrap { min-height: 54px; gap: 10px; }
+  .onglets { display: none; }
+  .maj .long { display: none; }
+  .bandeau .espace { display: none; }
+  .marque { flex: 1; }
+  .entete-vue .redite { display: none; }
+  .matrice td { min-width: 48px; }
+  .matrice th.lig { padding-right: 6px; }
+  .jauge { gap: 6px; }
+  .jauge .piste { width: 38px; }
+  .tab .c-ind { padding-left: 6px; }
+  main { padding: 16px 0 96px; }
+  .entete-vue h1 { font-size: 21px; }
+  .carte { padding: 14px; }
+  .defile { margin: 0 -14px; padding: 0 14px; }
+  .m.nous::before { left: -14px; }
+  .heros { grid-template-columns: 1fr; gap: 12px; }
+  .grille { gap: 12px; }
+  .pile { gap: 12px; }
+  .deux > .pile { grid-template-columns: 1fr; }
+  .rang-geant .n { font-size: 52px; }
+  .poules { grid-template-columns: 1fr; }
+  .d-only { display: none !important; }
+  .tab td { padding: 10px 5px; }
+  .tab th { padding: 0 5px 8px; }
+  .tab.tri-ppm .v-pts { display: none; }
+  .tab.tri-ppm .v-ppm { display: inline; }
+  .segments { width: 100%; }
+  .segments button { flex: 1; padding: 8px 6px; }
+  .filtres { gap: 8px; }
+  .recherche { max-width: none; flex-basis: 100%; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .nav-bas { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .nav-bas button { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 650; color: var(--ink-3); }
+  .nav-bas button .ic { width: 22px; height: 22px; }
+  .nav-bas button[aria-current="page"] { color: var(--nous-ink); background: var(--nous-bg); }
+  dialog.fiche { margin: auto 0 0 0; width: 100vw; height: 93dvh; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .2); }
+  dialog.fiche[open] { animation-name: monte; }
+  .fiche-tete { border-radius: 18px 18px 0 0; }
+}
+@keyframes monte { from { transform: translateY(28px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { dialog.fiche[open] { animation: none; } }
+@media print {
+  .bandeau, .nav-bas { display: none; }
+  body { background: #fff; }
+  .carte { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="wrap">
+    <div class="marque">
+      <span class="logo" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.6 3 3.6 6.2 3 9.6M12 3C8 4.5 5.4 7.5 4.4 11M20.7 14.4c-3.6 1-7 .3-9.7-2M11 12.4c-1.5 3-1.6 6.1-.6 8.5M4.2 16.4c2.7-.2 5.1-1.6 6.8-4M15 12.6c2.3-.4 4.3-1.5 5.8-3.3"/></svg></span>
+      <span><b>Volley FFSU</b><small id="sous-titre"></small></span>
+    </div>
+    <nav class="onglets" aria-label="Sections" id="onglets"></nav>
+    <span class="espace"></span>
+    <span class="maj" id="maj"></span>
+    <button class="rond" id="theme" type="button" aria-label="Changer de thème clair ou sombre"></button>
+  </div>
+</header>
+
+<main class="wrap" id="vue"></main>
+<nav class="nav-bas" aria-label="Sections" id="nav-bas"></nav>
+
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"><div class="fiche-in" id="fiche-in"></div></dialog>
+<div id="bulle" role="tooltip" hidden></div>
+
+<script id="donnees" type="application/json">__DONNEES__</script>
+<script>
+(() => {
+'use strict';
+
+// ====================================================================
+// Donnees
+// ====================================================================
+const D = JSON.parse(document.getElementById('donnees').textContent);
+const META = D.meta, EQ = D.equipes;
+
+// Les donnees viennent d'un site tiers : tout champ numerique est reconverti
+// en nombre ici, et tout texte passe par esc() au moment de l'affichage.
+const nb = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
+for (const cle of ['saison', 'mon_equipe_id', 'ma_competition_id', 'ma_phase_id']) META[cle] = nb(META[cle]);
+for (const e of Object.values(EQ)) { e.id = nb(e.id); e.num = nb(e.num) || 1; }
+for (const c of D.competitions) {
+  c.id = nb(c.id);
+  for (const p of c.phases) {
+    p.id = nb(p.id); p.ordre = nb(p.ordre);
+    for (const t of p.tours) t.tour = nb(t.tour);
+    for (const g of p.classements) for (const l of g.lignes) {
+      l.e = nb(l.e); l.rang = nb(l.rang);
+      for (const k of ['pts', 'j', 'v', 'n', 'd', 'sp', 'sc', 'forfaits', 'bonus', 'malus']) l[k] = nb(l[k]) || 0;
+    }
+  }
+}
+for (const m of D.matchs) {
+  for (const k of ['id', 'c', 'p', 'tour', 'poule', 'dom', 'ext', 'sd', 'se']) m[k] = nb(m[k]);
+  m.forfait = m.forfait === true;
+  m.etat = typeof m.etat === 'string' && /^[A-Z]$/.test(m.etat) ? m.etat : null;
+  m.date = typeof m.date === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(m.date) ? m.date : null;
+}
+const MOI = META.mon_equipe_id;
+const SITE_SOURCE = 'https://gestion.mysportu.com/';
+const LOGO_SUR = /^https:\/\/gestion\.mysportu\.com\/storage\/[\w\-./]+$/;
+const MAINTENANT = new Date();
+const GENERE = new Date(META.genere_le || Date.now());
+
+const phaseInfo = new Map();
+for (const c of D.competitions) for (const p of c.phases) phaseInfo.set(p.id, { phase: p, comp: c });
+const parPhase = new Map(), parEquipe = new Map();
+const pousser = (map, cle, v) => { if (!map.has(cle)) map.set(cle, []); map.get(cle).push(v); };
+for (const m of D.matchs) {
+  m.quand = m.date ? new Date(m.date) : null;
+  pousser(parPhase, m.p, m);
+  if (m.dom != null) pousser(parEquipe, m.dom, m);
+  if (m.ext != null) pousser(parEquipe, m.ext, m);
+}
+const parDate = (a, b) => (a.quand ? a.quand.getTime() : Infinity) - (b.quand ? b.quand.getTime() : Infinity) || a.id - b.id;
+D.matchs.sort(parDate);
+for (const l of parPhase.values()) l.sort(parDate);
+for (const l of parEquipe.values()) l.sort(parDate);
+
+// ====================================================================
+// Outils
+// ====================================================================
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sansAccent = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const pluriel = (n, mot, mots) => `${n} ${n > 1 ? (mots || mot + 's') : mot}`;
+const ordinal = n => n === 1 ? '1<sup>er</sup>' : `${n}<sup>e</sup>`;
+const ordinalTxt = n => n === 1 ? '1er' : `${n}e`;
+const virgule = (x, d = 2) => x.toFixed(d).replace('.', ',');
+const signe = n => (n > 0 ? '+' : '') + n;
+
+const ICONES = {
+  poule: '<path d="M4 20V11h5v9M9.5 20V4h5v16M15 20v-6h5v6"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  france: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  loupe: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  lune: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  ext: '<path d="M14 5h5v5M19 5l-8 8M11 7H6.5A1.5 1.5 0 0 0 5 8.5v9A1.5 1.5 0 0 0 6.5 19h9a1.5 1.5 0 0 0 1.5-1.5V13"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
+  sifflet: '<circle cx="9" cy="14" r="5"/><path d="M13 11l8-3v3l-7 3M9 5v2"/>',
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n] || ''}</svg>`;
+
+const fJour = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+const fJourLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const fCourt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+const fHeure = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const fMaj = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const cleJour = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+const minuit = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const joursEntre = (a, b) => Math.round((minuit(b) - minuit(a)) / 864e5);
+function relatif(d) {
+  const n = joursEntre(MAINTENANT, d);
+  if (n === 0) return "aujourd'hui";
+  if (n === 1) return 'demain';
+  if (n === -1) return 'hier';
+  if (n > 1) return n < 14 ? `dans ${n} jours` : `dans ${Math.round(n / 7)} semaines`;
+  return n > -14 ? `il y a ${-n} jours` : `il y a ${Math.round(-n / 7)} semaines`;
+}
+
+// ---------- Equipes ----------
+const eq = id => EQ[id] || { id, nom: 'À déterminer', label: '', num: 1, code: '?', complet: '' };
+const nom = id => { const e = eq(id); return e.nom + (e.num > 1 ? ' ' + e.num : ''); };
+// Le numero d'equipe reste visible meme quand le nom est tronque
+const nomHtml = id => { const e = eq(id); return `<span class="nom"><span class="nt">${esc(e.nom)}</span>${e.num > 1 ? `<span class="nn">${e.num}</span>` : ''}</span>`; };
+function avatar(id, taille = '') {
+  const e = eq(id);
+  const img = LOGO_SUR.test(e.logo || '') ? `<img src="${esc(e.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '';
+  return `<span class="av ${taille}" aria-hidden="true">${esc((e.code || '?').slice(0, 2))}${img}</span>`;
+}
+// Un logo qui ne se charge pas est retire : les initiales restent visibles.
+document.addEventListener('error', ev => { const t = ev.target; if (t && t.tagName === 'IMG' && t.closest('.av')) t.remove(); }, true);
+
+// ---------- Matchs ----------
+// Un match sans horaire est enregistre a 00:00 sur MySportU
+const aHeure = m => !!m.quand && (m.quand.getHours() !== 0 || m.quand.getMinutes() !== 0);
+const heure = m => aHeure(m) ? fHeure.format(m.quand) : '';
+// joue : termine avec un score · annule : « non joue » sur MySportU (etat N)
+// attente : date passee mais aucun score publie · avenir : pas encore joue
+function statut(m) {
+  if (m.etat === 'T' && m.sd != null && m.se != null) return 'joue';
+  if (m.etat === 'N') return 'annule';
+  const marge = (aHeure(m) ? 3 : 27) * 36e5;
+  if (m.quand && m.quand.getTime() + marge < MAINTENANT.getTime()) return 'attente';
+  return 'avenir';
+}
+const estJoue = m => statut(m) === 'joue';
+const resteAJouer = m => { const s = statut(m); return s === 'avenir' || s === 'attente'; };
+function vuePar(m, id) {
+  const dom = m.dom === id;
+  const pour = dom ? m.sd : m.se, contre = dom ? m.se : m.sd;
+  return { pour, contre, adv: dom ? m.ext : m.dom, domicile: dom, gagne: pour > contre, nul: pour === contre };
+}
+const journee = m => {
+  const info = phaseInfo.get(m.p);
+  if (m.tour == null) return '';
+  const t = info && info.phase.tours.find(x => x.tour === m.tour);
+  if (t && t.libelle) return t.libelle;
+  return info && info.phase.type === 'T' ? `Tour ${m.tour}` : `J${m.tour}`;
+};
+const nomCote = (m, cote) => m[cote] != null ? nom(m[cote]) : (m[cote + '_txt'] || 'À déterminer');
+
+function formeDe(id, phaseId, n = 5) {
+  return (parEquipe.get(id) || []).filter(m => estJoue(m) && (phaseId == null || m.p === phaseId)).slice(-n);
+}
+function formeHtml(id, phaseId, n = 5) {
+  const ms = formeDe(id, phaseId, n);
+  if (!ms.length) return '<span class="muet">–</span>';
+  return `<span class="forme">${ms.map(m => {
+    const r = vuePar(m, id);
+    const txt = `${r.gagne ? 'Victoire' : 'Défaite'} ${r.pour}-${r.contre} contre ${nom(r.adv)}${m.quand ? ' · ' + fCourt.format(m.quand) : ''}`;
+    return `<span class="fc ${r.gagne ? 'v' : 'd'}" data-tip="${esc(txt)}" aria-label="${esc(txt)}">${r.gagne ? 'V' : 'D'}</span>`;
+  }).join('')}</span>`;
+}
+
+// ---------- Indice de force ----------
+// Performance d'un match = moitie victoire, moitie part des sets gagnes ;
+// corrigee par le niveau de l'adversaire, puis ramenee vers 50 tant qu'il
+// y a peu de matchs.
+const INDICES = (() => {
+  const jeux = D.matchs.filter(m => estJoue(m) && !m.forfait && m.dom != null && m.ext != null);
+  const perf = (a, b) => (a + b === 0) ? 0.5 : 0.5 * (a > b ? 1 : a < b ? 0 : 0.5) + 0.5 * a / (a + b);
+  const borne = x => Math.max(0, Math.min(1, x));
+  const r = new Map(), n = new Map();
+  for (const m of jeux) for (const id of [m.dom, m.ext]) { r.set(id, 0.5); n.set(id, (n.get(id) || 0) + 1); }
+  const POIDS_ADV = 0.5, A_PRIORI = 2;
+  for (let tour = 0; tour < 40; tour++) {
+    const somme = new Map();
+    for (const m of jeux) {
+      const pd = perf(m.sd, m.se);
+      somme.set(m.dom, (somme.get(m.dom) || 0) + borne(pd + POIDS_ADV * (r.get(m.ext) - 0.5)));
+      somme.set(m.ext, (somme.get(m.ext) || 0) + borne(1 - pd + POIDS_ADV * (r.get(m.dom) - 0.5)));
+    }
+    for (const [id, s] of somme) r.set(id, (s + A_PRIORI * 0.5) / (n.get(id) + A_PRIORI));
+  }
+  const out = new Map();
+  for (const [id, v] of r) out.set(id, { val: Math.round(v * 100), n: n.get(id) });
+  return out;
+})();
+const CLASSEMENT_INDICE = [...INDICES.entries()].sort((a, b) => b[1].val - a[1].val || b[1].n - a[1].n).map(([id]) => id);
+
+function fiabilite(n) {
+  const niveau = n >= 6 ? 3 : n >= 3 ? 2 : 1;
+  const txt = `${pluriel(n, 'match joué', 'matchs joués')} : fiabilité ${['faible', 'moyenne', 'bonne'][niveau - 1]}`;
+  return `<span class="fiab" data-tip="${esc(txt)}" aria-label="${esc(txt)}">${[1, 2, 3].map(i => `<i class="${i <= niveau ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+function jaugeHtml(id) {
+  const i = INDICES.get(id);
+  if (!i) return '<span class="muet">–</span>';
+  return `<span class="jauge ${id === MOI ? 'nous' : ''}"><span class="piste"><i data-largeur="${i.val}"></i></span><b>${i.val}</b>${fiabilite(i.n)}</span>`;
+}
+// La politique de securite interdit les styles en ligne dans le HTML :
+// la largeur des jauges est donc posee ici, apres chaque affichage.
+function poserLargeurs(racine) {
+  for (const el of racine.querySelectorAll('[data-largeur]')) {
+    const v = Number(el.dataset.largeur);
+    el.style.width = (Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 0) + '%';
+  }
+}
+
+// ---------- Bilan d'une equipe sur tous ses matchs ----------
+function bilan(id, phaseId) {
+  const b = { j: 0, v: 0, d: 0, sp: 0, sc: 0 };
+  for (const m of parEquipe.get(id) || []) {
+    if (!estJoue(m) || (phaseId != null && m.p !== phaseId)) continue;
+    const r = vuePar(m, id);
+    b.j++; b.sp += r.pour; b.sc += r.contre;
+    if (r.gagne) b.v++; else b.d++;
+  }
+  return b;
+}
+// Ou joue cette equipe (classement le plus pertinent)
+function situations(id) {
+  const out = [];
+  for (const c of D.competitions) for (const p of c.phases) for (const g of p.classements) {
+    const ligne = g.lignes.find(l => l.e === id);
+    if (ligne) out.push({ comp: c, phase: p, groupe: g, ligne });
+  }
+  return out;
+}
+function situationPrincipale(id) {
+  const s = situations(id);
+  if (!s.length) return null;
+  return s.find(x => x.phase.id === META.ma_phase_id) || [...s].reverse().find(x => x.ligne.j > 0) || s[0];
+}
+const titrePoule = s => `${s.comp.zone} · ${s.comp.type}`;
+const sousTitrePoule = s => s.phase.libelle + (s.groupe.libelle ? ' · ' + s.groupe.libelle : '');
+// Liens sortants : toujours vers MySportU, parametres encodes un par un.
+const SOURCE = typeof META.source === 'string' && META.source.startsWith(SITE_SOURCE) ? META.source : SITE_SOURCE + 'sportif/synthese/classements';
+const lienSource = (comp, phase) => SOURCE + '?' + new URLSearchParams({
+  saison: META.saison ?? '', discipline: META.discipline_code || '', sexe: META.sexe_code || '',
+  niveau: comp.niveau_code || '', competition_id: comp.id ?? '', phase_id: phase.id ?? '',
+}).toString();
+
+// ====================================================================
+// Composants
+// ====================================================================
+const ppm = l => l.j ? l.pts / l.j : 0;
+function trier(lignes, tri) {
+  const l = [...lignes];
+  if (tri === 'ppm') l.sort((a, b) => ppm(b) - ppm(a) || (b.sp - b.sc) - (a.sp - a.sc) || (a.rang || 99) - (b.rang || 99));
+  else l.sort((a, b) => (a.rang || 99) - (b.rang || 99));
+  return l;
+}
+function celluleEquipe(id, phaseId, { forme = false, sous = true, petit = false, forfaits = 0 } = {}) {
+  const e = eq(id);
+  const puces = [];
+  if (id === MOI) puces.push('<span class="puce nous">Nous</span>');
+  if (forfaits) puces.push(`<span class="puce att">${pluriel(forfaits, 'forfait')}</span>`);
+  const bouts = [...puces];
+  if (sous && e.label) bouts.push(`<span class="lib">${esc(e.label)}</span>`);
+  // Sur telephone, la forme remplace le libelle sous le nom
+  const ligneForme = forme ? `<span class="sous m-only">${puces.join('')}${formeHtml(id, phaseId)}</span>` : '';
+  return `<button type="button" class="eq" data-equipe="${id}">${avatar(id, petit ? 'p' : '')}<span class="txt">${nomHtml(id)}${bouts.length ? `<span class="sous ${forme ? 'd-only' : ''}">${bouts.join('')}</span>` : ''}${ligneForme}</span></button>`;
+}
+function tableComplete(groupe, phaseId, tri) {
+  const lignes = trier(groupe.lignes, tri);
+  const corps = lignes.map(l => {
+    const diff = l.sp - l.sc;
+    return `<tr class="${l.e === MOI ? 'nous' : ''}" data-equipe="${l.e}">
+      <td class="c-rang">${l.rang ?? '–'}</td>
+      <td class="c-eq">${celluleEquipe(l.e, phaseId, { forme: true, forfaits: l.forfaits })}</td>
+      <td class="c-pts"><span class="v-pts">${l.pts}</span><span class="v-ppm">${l.j ? virgule(ppm(l)) : '–'}</span></td>
+      <td>${l.j}</td><td>${l.v}</td><td>${l.d}</td>
+      <td class="d-only">${l.sp}-${l.sc}</td>
+      <td class="d-only ${diff > 0 ? 'plus' : diff < 0 ? 'moins' : ''}">${signe(diff)}</td>
+      <td class="d-only">${l.j ? virgule(ppm(l)) : '–'}</td>
+      <td class="c-forme d-only">${formeHtml(l.e, phaseId)}</td>
+      <td class="c-ind d-only">${jaugeHtml(l.e)}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="defile"><table class="tab ${tri === 'ppm' ? 'tri-ppm' : ''}">
+    <thead><tr>
+      <th class="c-rang" scope="col" data-tip="Rang officiel">#</th>
+      <th class="c-eq" scope="col">Équipe</th>
+      <th class="c-pts" scope="col"><span class="v-pts">Pts</span><span class="v-ppm">Pts/m</span></th>
+      <th scope="col" data-tip="Matchs joués">J</th>
+      <th scope="col" data-tip="Victoires">V</th>
+      <th scope="col" data-tip="Défaites">D</th>
+      <th scope="col" class="d-only" data-tip="Sets gagnés - sets perdus">Sets</th>
+      <th scope="col" class="d-only" data-tip="Différence de sets">Diff</th>
+      <th scope="col" class="d-only" data-tip="Points par match joué">Pts/m</th>
+      <th scope="col" class="c-forme d-only" data-tip="Derniers matchs, du plus ancien au plus récent">Forme</th>
+      <th scope="col" class="c-ind d-only" data-tip="Niveau estimé sur 100, d'après les scores et le niveau des adversaires">Indice</th>
+    </tr></thead><tbody>${corps}</tbody></table></div>`;
+}
+function tableCompacte(groupe, filtre) {
+  const corps = trier(groupe.lignes, 'officiel').map(l => {
+    const terne = filtre && !filtre(l.e);
+    return `<tr class="${l.e === MOI ? 'nous' : ''} ${terne ? 'terne' : ''}" data-equipe="${l.e}">
+      <td class="c-rang">${l.rang ?? '–'}</td>
+      <td class="c-eq">${celluleEquipe(l.e, null, { sous: l.e === MOI, petit: true, forfaits: l.forfaits })}</td>
+      <td class="c-pts">${l.pts}</td>
+      <td>${l.j}</td><td>${l.v}-${l.d}</td>
+      <td>${l.sp}-${l.sc}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="defile"><table class="tab compact"><thead><tr>
+    <th class="c-rang" scope="col">#</th><th class="c-eq" scope="col">Équipe</th><th class="c-pts" scope="col">Pts</th>
+    <th scope="col" data-tip="Matchs joués">J</th><th scope="col" data-tip="Victoires - défaites">V-D</th><th scope="col" data-tip="Sets gagnés - sets perdus">Sets</th>
+  </tr></thead><tbody>${corps}</tbody></table></div>`;
+}
+
+// Une ligne de match. mode : 'date' (date + heure) ou 'heure' (heure + journee)
+function ligneMatch(m, { mode = 'date', meta = true, perspective = null } = {}) {
+  const st = statut(m);
+  const nous = m.dom === MOI || m.ext === MOI;
+  const cote = (c, sc, adv) => {
+    const id = m[c];
+    const gagne = st === 'joue' && sc > adv, perd = st === 'joue' && sc < adv;
+    const contenu = `${id != null ? avatar(id, 'p') : '<span class="av p" aria-hidden="true">?</span>'}<span class="${id === MOI ? 'moi' : ''}">${esc(nomCote(m, c))}</span>`;
+    const bloc = id != null ? `<button type="button" class="nomb" data-equipe="${id}">${contenu}</button>` : `<span class="nomb">${contenu}</span>`;
+    return `<div class="m-l ${gagne ? 'gagne' : ''} ${perd ? 'perd' : ''}">${bloc}${st === 'joue' ? `<span class="sc">${sc}</span>` : ''}</div>`;
+  };
+  let quand;
+  if (!m.quand) quand = '<b>Date</b>à fixer';
+  else if (mode === 'heure') quand = `<b>${heure(m) || '–'}</b>${esc(journee(m))}`;
+  else quand = `<b>${esc(fCourt.format(m.quand))}</b>${heure(m)}`;
+  const bouts = [];
+  if (st === 'attente') bouts.push('<span class="puce att">Score en attente</span>');
+  if (st === 'annule') bouts.push('<span class="puce">Non joué</span>');
+  if (m.forfait) bouts.push('<span class="puce att">Forfait</span>');
+  const vue = perspective ?? (nous ? MOI : null);
+  if (vue != null && st === 'joue') { const r = vuePar(m, vue); bouts.push(`<span class="puce ${r.gagne ? 'v' : 'd'}">${r.gagne ? 'Victoire' : 'Défaite'}</span>`); }
+  if (nous && st !== 'joue') bouts.push(`<span class="puce nous">${m.dom === MOI ? 'Domicile' : 'Extérieur'}</span>`);
+  if (meta) {
+    if (mode === 'date' && journee(m)) bouts.push(`<span>${esc(journee(m))}</span>`);
+    if (m.lieu) bouts.push(`<span>${ic('pin')}${esc(m.lieu)}</span>`);
+  }
+  return `<article class="m ${nous ? 'nous' : ''}">
+    <div class="m-quand">${quand}</div>
+    <div class="m-eqs">${cote('dom', m.sd, m.se)}${cote('ext', m.se, m.sd)}</div>
+    ${bouts.length ? `<div class="m-meta">${bouts.join('')}</div>` : ''}
+  </article>`;
+}
+const vide = txt => `<p class="vide">${txt}</p>`;
+
+// ====================================================================
+// Vue : Ma poule
+// ====================================================================
+const RECHERCHE_MAX = 60;
+const etat = { tri: 'officiel', calQui: 'nous', calQuand: 'avenir', type: 'tous', recherche: '', toutTop: false };
+
+function maPoule() {
+  const info = phaseInfo.get(META.ma_phase_id);
+  if (!info) return null;
+  const groupe = info.phase.classements.find(g => g.lignes.some(l => l.e === MOI)) || info.phase.classements[0];
+  return groupe ? { ...info, groupe } : null;
+}
+
+function tuileRang(mp) {
+  const lignes = trier(mp.groupe.lignes, 'officiel');
+  const moi = lignes.find(l => l.e === MOI);
+  if (moi && moi.rang == null) moi.rang = lignes.indexOf(moi) + 1;
+  if (!moi) return `<section class="carte tuile"><span class="etiquette">Ta poule</span><p>Ton équipe n'apparaît pas dans ce classement. Vérifie les numéros dans les réglages du script.</p></section>`;
+  let lecture;
+  const rival = moi.rang === 1 ? lignes.find(l => l.e !== MOI) : lignes[0];
+  if (rival) {
+    const ecart = Math.abs(moi.pts - rival.pts), dj = rival.j - moi.j;
+    const base = moi.rang === 1
+      ? (ecart ? `<b>${pluriel(ecart, 'point')} d'avance</b> sur ${esc(nom(rival.e))}` : `<b>À égalité de points</b> avec ${esc(nom(rival.e))}`)
+      : (ecart ? `<b>${pluriel(ecart, 'point')} de retard</b> sur le leader, ${esc(nom(rival.e))}` : `<b>À égalité de points</b> avec le leader, ${esc(nom(rival.e))}`);
+    const jeu = dj > 0 ? `, qui a joué ${pluriel(dj, 'match')} de plus` : dj < 0 ? `, qui a ${pluriel(-dj, 'match')} en retard` : '';
+    lecture = base + jeu + '.';
+  }
+  return `<section class="carte tuile nous">
+    <span class="etiquette">Notre place</span>
+    <div class="rang-geant"><span class="n">${moi.rang}<sup>${moi.rang === 1 ? 'er' : 'e'}</sup></span><span class="sur">sur ${lignes.length}</span></div>
+    <div class="faits num"><span><b>${moi.pts}</b> pts</span><span><b>${moi.v}</b> V · <b>${moi.d}</b> D</span><span>sets <b>${moi.sp}-${moi.sc}</b></span></div>
+    <div>${formeHtml(MOI, mp.phase.id)}</div>
+    ${lecture ? `<p class="lecture">${lecture}</p>` : ''}
+  </section>`;
+}
+function tuileProchain() {
+  const m = (parEquipe.get(MOI) || []).filter(x => statut(x) === 'avenir')[0];
+  if (!m) return `<section class="carte tuile"><span class="etiquette">Prochain match</span>${vide('Aucun match programmé pour le moment.')}</section>`;
+  const adv = m.dom === MOI ? m.ext : m.dom;
+  const s = adv != null ? situationPrincipale(adv) : null;
+  const detail = s ? `${ordinalTxt(s.ligne.rang)} · ${s.ligne.v} V - ${s.ligne.d} D` : 'Pas encore classé';
+  return `<section class="carte tuile">
+    <span class="etiquette">Prochain match</span>
+    <div class="grand-match">
+      <div class="quand-fort">${m.quand ? `${esc(fJourLong.format(m.quand))}${heure(m) ? ` <span>· ${heure(m)}</span>` : ''}` : 'Date à fixer'}</div>
+      <div class="ligne-meta">
+        ${m.quand ? `<span class="puce bleu">${esc(relatif(m.quand))}</span>` : ''}
+        <span class="puce nous">${m.dom === MOI ? 'Domicile' : 'Extérieur'}</span>
+        ${m.lieu ? `<span>${ic('pin')}${esc(m.lieu)}</span>` : ''}
+      </div>
+      <button type="button" class="adversaire" data-equipe="${adv}" aria-label="Voir la fiche de ${esc(nomCote(m, m.dom === MOI ? 'ext' : 'dom'))}">
+        ${avatar(adv, 'g')}
+        <span class="qui"><b>${esc(nomCote(m, m.dom === MOI ? 'ext' : 'dom'))}</b><span>${esc(detail)} ${adv != null ? formeHtml(adv, null) : ''}</span></span>
+        ${ic('chev')}
+      </button>
+    </div>
+  </section>`;
+}
+function tuileDernier() {
+  const joues = (parEquipe.get(MOI) || []).filter(estJoue);
+  const m = joues[joues.length - 1];
+  if (!m) return `<section class="carte tuile"><span class="etiquette">Dernier match</span>${vide('Pas encore de match joué.')}</section>`;
+  const r = vuePar(m, MOI);
+  return `<section class="carte tuile">
+    <span class="etiquette">Dernier match</span>
+    <div class="score-geant num">${r.pour} – ${r.contre}<small class="puce ${r.gagne ? 'v' : 'd'}">${r.gagne ? 'Victoire' : 'Défaite'}</small></div>
+    <button type="button" class="adversaire" data-equipe="${r.adv}" aria-label="Voir la fiche de ${esc(nom(r.adv))}">
+      ${avatar(r.adv)}
+      <span class="qui"><b>${esc(nom(r.adv))}</b><span>${r.domicile ? 'à domicile' : "à l'extérieur"} · ${m.quand ? esc(fJour.format(m.quand)) : ''}</span></span>
+      ${ic('chev')}
+    </button>
+  </section>`;
+}
+function grilleConfrontations(mp) {
+  const ids = trier(mp.groupe.lignes, 'officiel').map(l => l.e);
+  if (ids.length < 2) return '';
+  const dans = new Set(ids);
+  const ms = (parPhase.get(mp.phase.id) || []).filter(m => dans.has(m.dom) && dans.has(m.ext));
+  const codes = new Map();
+  for (const id of ids) {
+    let c = eq(id).code || '?', k = 2;
+    while ([...codes.values()].includes(c)) c = (eq(id).code || '?').slice(0, 4) + k++;
+    codes.set(id, c);
+  }
+  const cellule = (a, b) => {
+    if (a === b) return '<td class="c-soi" aria-hidden="true"></td>';
+    const entre = ms.filter(m => (m.dom === a && m.ext === b) || (m.dom === b && m.ext === a));
+    if (!entre.length) return '<td data-tip="Pas de match prévu">·</td>';
+    const m = entre.find(estJoue) || entre.find(resteAJouer) || entre[0];
+    const st = statut(m);
+    const quand = m.quand ? fJour.format(m.quand) : 'date à fixer';
+    if (st === 'annule') return `<td data-tip="${esc(`${nom(a)} - ${nom(b)} : non joué (${quand})`)}">–</td>`;
+    if (st === 'joue') {
+      const r = vuePar(m, a);
+      return `<td class="${r.gagne ? 'c-v' : 'c-d'}" data-tip="${esc(`${nom(a)} ${r.pour}-${r.contre} ${nom(b)} · ${quand}`)}">${r.pour}-${r.contre}</td>`;
+    }
+    if (st === 'attente') return `<td class="c-att" data-tip="${esc(`${nom(a)} - ${nom(b)} : prévu ${quand}, score pas encore saisi`)}">?</td>`;
+    return `<td class="c-venir" data-tip="${esc(`${nom(a)} - ${nom(b)} · ${quand}${m.lieu ? ' · ' + m.lieu : ''}`)}">${m.quand ? esc(fCourt.format(m.quand).replace('.', '')) : '…'}</td>`;
+  };
+  return `<section class="carte">
+    <header><h2>Qui a battu qui<small>Le score se lit de la ligne vers la colonne.</small></h2></header>
+    <div class="defile"><table class="matrice">
+      <thead><tr><th></th>${ids.map(id => `<th scope="col" class="${id === MOI ? 'nous' : ''}" data-tip="${esc(nom(id))}">${esc(codes.get(id))}</th>`).join('')}</tr></thead>
+      <tbody>${ids.map(a => `<tr><th scope="row" class="lig ${a === MOI ? 'nous' : ''}"><button type="button" data-equipe="${a}" aria-label="${esc(nom(a))}">${avatar(a, 'p')}<span class="n d-only">${esc(nom(a))}</span><span class="n m-only">${esc(codes.get(a))}</span></button></th>${ids.map(b => cellule(a, b)).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <div class="legende"><span><i class="v"></i>Victoire</span><span><i class="d"></i>Défaite</span><span><i></i>À venir (date)</span><span><i class="att"></i>Date passée, score non saisi</span></div>
+  </section>`;
+}
+function vuePoule() {
+  const mp = maPoule();
+  if (!mp) return `<div class="carte">${vide("La phase indiquée dans les réglages n'a pas de classement pour le moment.")}</div>`;
+  const dans = new Set(mp.groupe.lignes.map(l => l.e));
+  const ms = (parPhase.get(mp.phase.id) || []).filter(m => dans.has(m.dom) || dans.has(m.ext));
+  const attente = ms.filter(m => statut(m) === 'attente');
+  const avenir = ms.filter(m => statut(m) === 'avenir').slice(0, 5);
+  const joues = ms.filter(estJoue).slice(-5).reverse();
+  const freres = mp.comp.phases.filter(p => p.id !== mp.phase.id);
+  return `
+    <div class="entete-vue">
+      <div><h1>${esc(mp.phase.libelle)}</h1><p class="redite">${esc(mp.comp.zone)} · ${esc(mp.comp.type)} · ${esc(META.discipline)} ${esc(META.sexe.toLowerCase())} · saison ${esc(META.saison_libelle)}</p></div>
+      <a class="lien" href="${esc(lienSource(mp.comp, mp.phase))}" target="_blank" rel="noopener noreferrer">Voir sur MySportU ${ic('ext')}</a>
+    </div>
+    <div class="grille heros">${tuileRang(mp)}${tuileProchain()}${tuileDernier()}</div>
+    <section class="carte mb">
+      <header><h2>Classement</h2>
+        <div class="segments" role="group" aria-label="Ordre du classement">
+          <button type="button" data-tri="officiel" aria-pressed="${etat.tri === 'officiel'}">Officiel</button>
+          <button type="button" data-tri="ppm" aria-pressed="${etat.tri === 'ppm'}">Points par match</button>
+        </div>
+      </header>
+      ${attente.length ? `<details class="avis">
+        <summary>${ic('info')}<span><b>${attente.length > 1 ? `${attente.length} matchs dont la date est passée n'ont` : "1 match dont la date est passée n'a"} pas encore de score sur MySportU.</b> Ce classement ne les compte donc pas. <u>Voir lesquels</u></span></summary>
+        <ul>${attente.map(m => `<li>${m.quand ? esc(fJour.format(m.quand)) + ' · ' : ''}${esc(nomCote(m, 'dom'))} - ${esc(nomCote(m, 'ext'))}</li>`).join('')}</ul>
+        <p>Ce n'est pas une erreur du tableau : soit le match a été reporté, soit son score n'a pas encore été saisi par les organisateurs. Il apparaîtra ici après une prochaine actualisation.</p>
+      </details>` : ''}
+      ${tableComplete(mp.groupe, mp.phase.id, etat.tri)}
+      <p class="note">${etat.tri === 'ppm' ? "Ordre recalculé en points par match, utile quand les équipes n'ont pas joué le même nombre de matchs. La colonne # reste le rang officiel." : 'Touche une équipe pour ouvrir sa fiche : résultats, calendrier et comparaison avec nous.'}</p>
+    </section>
+    <div class="grille deux">
+      ${grilleConfrontations(mp)}
+      <div class="pile">
+        <section class="carte"><header><h2>À venir dans la poule</h2><button type="button" class="lien" data-nav="calendrier">Calendrier ${ic('chev')}</button></header>
+          <div class="matchs">${avenir.length ? avenir.map(m => ligneMatch(m, { meta: false })).join('') : vide('Plus aucun match programmé.')}</div></section>
+        <section class="carte"><header><h2>Derniers résultats</h2></header>
+          <div class="matchs">${joues.length ? joues.map(m => ligneMatch(m, { meta: false })).join('') : vide('Aucun match joué pour le moment.')}</div></section>
+      </div>
+    </div>
+    ${freres.length ? `<div class="section"><h2>Ailleurs dans ta compétition</h2><p>Les autres phases du même championnat : tes adversaires possibles pour la suite.</p>${blocPhases(mp.comp, freres)}</div>` : ''}
+  `;
+}
+
+// Cartes de poules d'une competition (utilise dans Ma poule et France)
+function blocPhases(comp, phases, filtre) {
+  const cartes = [], attente = [];
+  for (const p of phases) {
+    const ms = parPhase.get(p.id) || [];
+    if (p.classements.length) {
+      for (const g of p.classements) {
+        if (filtre && !g.lignes.some(l => filtre(l.e))) continue;
+        const estMienne = p.id === META.ma_phase_id && g.lignes.some(l => l.e === MOI);
+        cartes.push(`<section class="carte">
+          <header><h2>${esc(p.libelle)}${g.libelle ? `<small>${esc(g.libelle)}</small>` : ''}</h2>${estMienne ? '<span class="puce nous">Ta poule</span>' : ''}</header>
+          ${tableCompacte(g, filtre)}
+        </section>`);
+      }
+    } else if (ms.length) {
+      const visibles = filtre ? ms.filter(m => filtre(m.dom) || filtre(m.ext)) : ms;
+      if (filtre && !visibles.length) continue;
+      cartes.push(`<section class="carte">
+        <header><h2>${esc(p.libelle)}<small>${p.type === 'T' ? 'Phase finale' : 'Matchs'}</small></h2></header>
+        <div class="matchs">${visibles.map(m => ligneMatch(m, { meta: false })).join('')}</div>
+      </section>`);
+    } else if (!filtre) attente.push(p.libelle);
+  }
+  if (!cartes.length && !attente.length) return '';
+  return `${cartes.length ? `<div class="grille poules">${cartes.join('')}</div>` : ''}${attente.length ? `<p class="avenir-phases">Pas encore de match ni de classement : ${attente.map(esc).join(' · ')}.</p>` : ''}`;
+}
+
+// ====================================================================
+// Vue : Calendrier
+// ====================================================================
+function vueCalendrier() {
+  const mp = maPoule();
+  let ms;
+  if (etat.calQui === 'nous') ms = parEquipe.get(MOI) || [];
+  else {
+    const dans = mp ? new Set(mp.groupe.lignes.map(l => l.e)) : new Set();
+    ms = mp ? (parPhase.get(mp.phase.id) || []).filter(m => dans.has(m.dom) || dans.has(m.ext)) : [];
+  }
+  if (etat.calQuand === 'avenir') ms = ms.filter(resteAJouer);
+  else if (etat.calQuand === 'joues') ms = ms.filter(estJoue);
+  ms = [...ms].sort(parDate);
+  if (etat.calQuand === 'joues') ms.reverse();
+  let html = '', courant = null;
+  for (const m of ms) {
+    const cle = m.quand ? cleJour(m.quand) : 'sans';
+    if (cle !== courant) {
+      if (courant !== null) html += '</div></section>';
+      html += `<div class="jour"><h2>${m.quand ? esc(fJourLong.format(m.quand)) : 'Date à fixer'}</h2>${m.quand ? `<span>${esc(relatif(m.quand))}</span>` : ''}</div><section class="carte"><div class="matchs">`;
+      courant = cle;
+    }
+    html += ligneMatch(m, { mode: 'heure' });
+  }
+  if (courant !== null) html += '</div></section>';
+  const seg = (groupe, valeur, label) => `<button type="button" data-cal="${groupe}:${valeur}" aria-pressed="${etat[groupe] === valeur}">${label}</button>`;
+  return `
+    <div class="entete-vue"><div><h1>Calendrier</h1><p>${mp ? esc(mp.phase.libelle) : ''}</p></div></div>
+    <div class="filtres">
+      <div class="segments" role="group" aria-label="Équipes">${seg('calQui', 'nous', 'Nos matchs')}${seg('calQui', 'poule', 'Toute la poule')}</div>
+      <div class="segments" role="group" aria-label="Période">${seg('calQuand', 'avenir', 'À venir')}${seg('calQuand', 'joues', 'Joués')}${seg('calQuand', 'tous', 'Tout')}</div>
+    </div>
+    ${html || `<div class="carte">${vide('Aucun match ne correspond à ces filtres.')}</div>`}
+  `;
+}
+
+// ====================================================================
+// Vue : France
+// ====================================================================
+function vueFrance() {
+  const q = sansAccent(etat.recherche.trim());
+  const filtreEq = q ? (id => { const e = eq(id); return sansAccent(`${e.nom} ${e.label} ${e.complet} ${e.club || ''}`).includes(q); }) : null;
+  const types = [...new Set(D.competitions.map(c => c.type))];
+  const comps = D.competitions.filter(c => etat.type === 'tous' || c.type === etat.type)
+    .sort((a, b) => (b.id === META.ma_competition_id) - (a.id === META.ma_competition_id) || a.zone.localeCompare(b.zone, 'fr') || a.type.localeCompare(b.type, 'fr'));
+  const idsComps = new Set(comps.map(c => c.id));
+  const nbPoules = comps.reduce((n, c) => n + c.phases.reduce((k, p) => k + p.classements.length, 0), 0);
+  const equipesVues = new Set();
+  for (const c of comps) for (const p of c.phases) for (const g of p.classements) for (const l of g.lignes) equipesVues.add(l.e);
+  const joues = D.matchs.filter(m => idsComps.has(m.c) && estJoue(m)).length;
+
+  // Les equipes les plus fortes
+  const candidats = CLASSEMENT_INDICE.filter(id => equipesVues.has(id) || (parEquipe.get(id) || []).some(m => idsComps.has(m.c)));
+  const rangMoi = candidats.indexOf(MOI);
+  let liste = candidats.filter(id => !filtreEq || filtreEq(id));
+  const total = liste.length;
+  const LIMITE = 10;
+  if (!etat.toutTop && !filtreEq) {
+    liste = liste.slice(0, LIMITE);
+    if (rangMoi >= LIMITE) liste.push(MOI);
+  }
+  const lignesTop = liste.map(id => {
+    const b = bilan(id), s = situationPrincipale(id), rang = candidats.indexOf(id) + 1;
+    return `<tr class="${id === MOI ? 'nous' : ''}" data-equipe="${id}">
+      <td class="c-rang">${rang}</td>
+      <td class="c-eq"><button type="button" class="eq" data-equipe="${id}">${avatar(id)}<span class="txt">${nomHtml(id)}<span class="sous">${id === MOI ? '<span class="puce nous">Nous</span>' : ''}<span class="lib">${s ? esc(titrePoule(s) + ' · ' + sousTitrePoule(s)) : ''}</span></span></span></button></td>
+      <td class="c-ind">${jaugeHtml(id)}</td>
+      <td>${b.v}-${b.d}</td>
+      <td class="d-only">${b.sp}-${b.sc}</td>
+      <td class="c-forme d-only">${formeHtml(id, null)}</td>
+    </tr>`;
+  }).join('');
+  const top = `<section class="carte">
+    <header><h2>Les équipes les plus fortes<small>Classées par indice de force, toutes poules confondues.</small></h2>
+      ${rangMoi >= 0 ? `<span class="puce nous">Nous : ${ordinalTxt(rangMoi + 1)} sur ${candidats.length}</span>` : ''}</header>
+    ${lignesTop ? `<div class="defile"><table class="tab"><thead><tr>
+      <th class="c-rang" scope="col">#</th><th class="c-eq" scope="col">Équipe</th>
+      <th class="c-ind" scope="col" data-tip="Niveau estimé sur 100. Les petites barres indiquent la fiabilité.">Indice</th>
+      <th scope="col" data-tip="Victoires - défaites">V-D</th><th scope="col" class="d-only">Sets</th><th scope="col" class="c-forme d-only">Forme</th>
+    </tr></thead><tbody>${lignesTop}</tbody></table></div>` : vide(filtreEq ? 'Aucune équipe ne correspond à cette recherche.' : 'Aucun match joué pour le moment.')}
+    ${!filtreEq && total > LIMITE ? `<p class="note"><button type="button" class="lien" data-top>${etat.toutTop ? 'Réduire la liste' : `Afficher les ${total} équipes`}</button></p>` : ''}
+    <details class="aide"><summary>Comment lire l'indice ?</summary>
+      <p>Chaque match rapporte une note : moitié pour la victoire, moitié pour la part de sets gagnés (un 3-0 vaut plus qu'un 3-2). La note est relevée quand l'adversaire est fort, abaissée quand il est faible, puis ramenée vers 50 tant que l'équipe a peu joué.</p>
+      <p>Les poules ne se rencontrent pas avant les phases finales : l'indice compare bien les équipes d'une même poule, et seulement à titre indicatif celles de régions différentes.</p>
+    </details>
+  </section>`;
+
+  const blocs = comps.map(c => {
+    const corps = blocPhases(c, c.phases, filtreEq);
+    if (!corps) return '';
+    return `<div class="comp-titre"><h2>${esc(c.zone)} · ${esc(c.type)}</h2>${c.id === META.ma_competition_id ? '<span class="puce nous">Ta compétition</span>' : ''}<span>${esc(c.libelle)}${c.organisateur ? ' · ' + esc(c.organisateur) : ''}</span></div>${corps}`;
+  }).join('');
+
+  return `
+    <div class="entete-vue">
+      <div><h1>France · ${esc(META.niveaux.join(', '))}</h1><p>${esc(META.discipline)} ${esc(META.sexe.toLowerCase())} · saison ${esc(META.saison_libelle)}</p></div>
+      <div class="chiffres num"><span><b>${comps.length}</b>${comps.length > 1 ? 'compétitions' : 'compétition'}</span><span><b>${nbPoules}</b>poules</span><span><b>${equipesVues.size}</b>équipes</span><span><b>${joues}</b>matchs joués</span></div>
+    </div>
+    <div class="filtres">
+      <div class="segments" role="group" aria-label="Type de compétition"><button type="button" data-type="tous" aria-pressed="${etat.type === 'tous'}">Toutes</button>${types.map(t => `<button type="button" data-type="${esc(t)}" aria-pressed="${etat.type === t}">${esc(t)}</button>`).join('')}</div>
+      <label class="recherche">${ic('loupe')}<span class="sr">Chercher une équipe</span><input type="search" id="recherche" placeholder="Chercher une équipe…" value="${esc(etat.recherche)}" maxlength="${RECHERCHE_MAX}" autocomplete="off" spellcheck="false"></label>
+    </div>
+    ${top}
+    ${blocs || `<div class="carte mt">${vide('Aucune poule ne correspond à ces filtres.')}</div>`}
+  `;
+}
+
+// ====================================================================
+// Fiche equipe
+// ====================================================================
+const fiche = document.getElementById('fiche'), ficheIn = document.getElementById('fiche-in');
+function ouvrirFiche(id) {
+  id = Number(id);
+  if (!EQ[id]) return;
+  const e = eq(id), s = situationPrincipale(id), ind = INDICES.get(id), b = bilan(id);
+  const ms = parEquipe.get(id) || [];
+  const joues = ms.filter(estJoue).reverse();
+  const reste = ms.filter(resteAJouer);
+  let face = '';
+  if (id !== MOI && EQ[MOI]) {
+    const directs = ms.filter(m => m.dom === MOI || m.ext === MOI);
+    const advs = liste => new Map(liste.filter(estJoue).map(m => { const r = vuePar(m, liste === ms ? id : MOI); return [r.adv, r]; }));
+    const eux = advs(ms), nous = new Map((parEquipe.get(MOI) || []).filter(estJoue).map(m => { const r = vuePar(m, MOI); return [r.adv, r]; }));
+    const communs = [...eux.keys()].filter(a => nous.has(a) && a !== MOI && a !== id);
+    const cel = r => `<span class="puce ${r.gagne ? 'v' : 'd'}">${r.pour}-${r.contre}</span>`;
+    if (directs.length || communs.length) {
+      face = `<section class="carte"><header><h2>Face à nous</h2></header>
+        ${directs.length ? `<div class="matchs">${directs.map(m => ligneMatch(m, { perspective: MOI })).join('')}</div>` : '<p class="muet petit">Pas de confrontation directe programmée.</p>'}
+        ${communs.length ? `<p class="etiquette sep">Adversaires communs</p>
+          <table class="communs"><thead><tr><th scope="col">Contre</th><th scope="col">Eux</th><th scope="col">Nous</th></tr></thead>
+          <tbody>${communs.map(a => `<tr><td>${esc(nom(a))}</td><td>${cel(eux.get(a))}</td><td>${cel(nous.get(a))}</td></tr>`).join('')}</tbody></table>` : ''}
+      </section>`;
+    }
+  }
+  ficheIn.innerHTML = `
+    <div class="fiche-tete">
+      ${avatar(id, 'g')}
+      <div class="t"><h2 id="fiche-titre">${esc(nom(id))}</h2><p>${esc([...new Set([e.label, e.club].filter(Boolean))].join(' · ') || e.complet)}</p></div>
+      <button type="button" class="fermer" data-fermer aria-label="Fermer la fiche">${ic('x')}</button>
+    </div>
+    <div class="fiche-corps">
+      ${s ? `<div class="ligne-meta">${id === MOI ? '<span class="puce nous">Notre équipe</span>' : ''}<span class="puce bleu">${esc(titrePoule(s))}</span><span>${esc(sousTitrePoule(s))}</span></div>` : ''}
+      <div class="stats num">
+        <div class="stat"><b>${s && s.ligne.rang ? ordinal(s.ligne.rang) : '–'}</b><span>${s ? `sur ${s.groupe.lignes.length} · ${s.ligne.pts} pts` : 'rang'}</span></div>
+        <div class="stat"><b>${b.v}-${b.d}</b><span>victoires-défaites</span></div>
+        <div class="stat"><b>${b.sp}-${b.sc}</b><span>sets</span></div>
+        <div class="stat"><b>${ind ? ind.val : '–'}</b><span>indice ${ind ? fiabilite(ind.n) : ''}</span></div>
+      </div>
+      ${face}
+      <section class="carte"><header><h2>Résultats</h2>${formeHtml(id, null)}</header>
+        <div class="matchs">${joues.length ? joues.map(m => ligneMatch(m, { perspective: id })).join('') : vide('Aucun match joué pour le moment.')}</div></section>
+      <section class="carte"><header><h2>À venir</h2></header>
+        <div class="matchs">${reste.length ? reste.map(m => ligneMatch(m)).join('') : vide('Aucun match programmé.')}</div></section>
+      ${s ? `<a class="lien" href="${esc(lienSource(s.comp, s.phase))}" target="_blank" rel="noopener noreferrer">Voir cette poule sur MySportU ${ic('ext')}</a>` : ''}
+    </div>`;
+  poserLargeurs(ficheIn);
+  if (!fiche.open) {
+    fiche.showModal();
+    // Le bouton « retour » du telephone ferme la fiche au lieu de quitter la page
+    try { history.pushState({ fiche: true }, ''); } catch (e) { /* historique indisponible */ }
+  }
+  ficheIn.scrollTop = 0;
+}
+fiche.addEventListener('click', ev => { if (ev.target === fiche) fiche.close(); });
+fiche.addEventListener('close', () => { if (history.state && history.state.fiche) history.back(); });
+window.addEventListener('popstate', () => { if (fiche.open) fiche.close(); });
+
+// ====================================================================
+// Navigation et evenements
+// ====================================================================
+const VUES = { poule: ['Ma poule', 'poule', vuePoule], calendrier: ['Calendrier', 'cal', vueCalendrier], france: ['France', 'france', vueFrance] };
+const zone = document.getElementById('vue');
+const vueCourante = () => { const h = location.hash.slice(1); return VUES[h] ? h : 'poule'; };
+function dessiner() {
+  const v = vueCourante();
+  const boutons = Object.entries(VUES).map(([cle, [label, icone]]) => `<button type="button" data-nav="${cle}" ${cle === v ? 'aria-current="page"' : ''}>${ic(icone)}<span>${label}</span></button>`).join('');
+  document.getElementById('onglets').innerHTML = boutons;
+  document.getElementById('nav-bas').innerHTML = boutons;
+  zone.innerHTML = VUES[v][2]() + `<footer class="pied"><p>Source : <a href="${esc(SOURCE)}" target="_blank" rel="noopener noreferrer">gestion.mysportu.com</a>, données relevées le ${esc(fMaj.format(GENERE))}. Résultats publics de la FFSU, sans caractère officiel.</p></footer>`;
+  poserLargeurs(zone);
+  if (META.apercu) zone.insertAdjacentHTML('afterbegin', `<div class="avis">${ic('info')}<span><b>Aperçu partiel.</b> Ces données ont été relevées à la main sur quelques poules. Lance le script pour obtenir toutes les poules et tous les matchs.</span></div>`);
+}
+function aller(v) {
+  if (vueCourante() === v) return;
+  location.hash = v;
+}
+window.addEventListener('hashchange', () => { dessiner(); window.scrollTo(0, 0); });
+
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('[data-fermer]');
+  if (c) { fiche.close(); return; }
+  const nav = ev.target.closest('[data-nav]');
+  if (nav) { aller(nav.dataset.nav); return; }
+  const tri = ev.target.closest('[data-tri]');
+  if (tri) { etat.tri = tri.dataset.tri; dessiner(); return; }
+  const cal = ev.target.closest('[data-cal]');
+  if (cal) { const [g, v] = cal.dataset.cal.split(':'); etat[g] = v; dessiner(); return; }
+  const type = ev.target.closest('[data-type]');
+  if (type) { etat.type = type.dataset.type; dessiner(); return; }
+  if (ev.target.closest('[data-top]')) { etat.toutTop = !etat.toutTop; dessiner(); return; }
+  if (ev.target.closest('a')) return;
+  const cible = ev.target.closest('[data-equipe]');
+  if (cible && cible.dataset.equipe && cible.dataset.equipe !== 'null' && cible.dataset.equipe !== 'undefined') ouvrirFiche(cible.dataset.equipe);
+});
+let minuterie;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'recherche') return;
+  // Le texte tape ne sert qu'a filtrer la liste deja chargee : il n'est ni
+  // envoye sur le reseau, ni mis dans l'adresse, ni enregistre.
+  etat.recherche = String(ev.target.value).slice(0, RECHERCHE_MAX);
+  clearTimeout(minuterie);
+  minuterie = setTimeout(() => {
+    const pos = ev.target.selectionStart;
+    dessiner();
+    const champ = document.getElementById('recherche');
+    if (champ) { champ.focus(); champ.setSelectionRange(pos, pos); }
+  }, 180);
+});
+
+// ---------- Bulle d'aide ----------
+const bulle = document.getElementById('bulle');
+function montrer(el) {
+  bulle.textContent = el.dataset.tip;
+  bulle.hidden = false;
+  const r = el.getBoundingClientRect(), b = bulle.getBoundingClientRect();
+  let x = r.left + r.width / 2 - b.width / 2, y = r.top - b.height - 8;
+  x = Math.max(8, Math.min(x, window.innerWidth - b.width - 8));
+  if (y < 8) y = r.bottom + 8;
+  bulle.style.left = x + 'px';
+  bulle.style.top = y + 'px';
+}
+const cacher = () => { bulle.hidden = true; };
+document.addEventListener('pointerover', ev => { const el = ev.target.closest('[data-tip]'); if (el) montrer(el); else cacher(); });
+document.addEventListener('focusin', ev => { const el = ev.target.closest('[data-tip]'); if (el) montrer(el); });
+document.addEventListener('focusout', cacher);
+window.addEventListener('scroll', cacher, { passive: true, capture: true });
+
+// ---------- Theme ----------
+const racine = document.documentElement, boutonTheme = document.getElementById('theme');
+const estSombre = () => racine.dataset.theme ? racine.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const majTheme = () => { boutonTheme.innerHTML = ic(estSombre() ? 'soleil' : 'lune'); };
+try { const t = localStorage.getItem('volley-theme'); if (t === 'light' || t === 'dark') racine.dataset.theme = t; } catch (e) { /* stockage indisponible */ }
+boutonTheme.addEventListener('click', () => {
+  racine.dataset.theme = estSombre() ? 'light' : 'dark';
+  try { localStorage.setItem('volley-theme', racine.dataset.theme); } catch (e) { /* stockage indisponible */ }
+  majTheme();
+});
+majTheme();
+
+// ---------- Bandeau ----------
+(() => {
+  const mp = maPoule();
+  document.getElementById('sous-titre').textContent = mp ? `${mp.comp.zone} · ${mp.comp.type} · ${META.saison_libelle}` : `Saison ${META.saison_libelle}`;
+  const age = joursEntre(GENERE, MAINTENANT);
+  const el = document.getElementById('maj');
+  el.className = 'maj' + (age >= 4 ? ' vieux' : '');
+  el.innerHTML = `<i></i><span><span class="long">Mis à jour </span>${age === 0 ? "aujourd'hui à " + fHeure.format(GENERE) : esc(relatif(GENERE))}</span>`;
+  el.dataset.tip = `Données relevées sur MySportU le ${fMaj.format(GENERE)}.`;
+})();
+
+dessiner();
+})();
+</script>
+</body>
+</html>
