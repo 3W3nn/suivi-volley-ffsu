@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Volley FFSU · Tableau de bord</title>
 <style>
 :root {
@@ -42,36 +42,9 @@
   --ombre: 0 1px 2px rgba(20, 22, 26, .04), 0 6px 20px rgba(20, 22, 26, .05);
   --rayon: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0d0e10;
-    --surface: #17181b;
-    --surface-2: #1e2024;
-    --line: #2b2d32;
-    --line-2: #232529;
-    --ink: #f1f0ec;
-    --ink-2: #c2c2bc;
-    --ink-3: #8e9095;
-    --bandeau: #17181b;
-    --bandeau-ink: #f1f0ec;
-    --bandeau-muet: #8e9095;
-    --accent: #3987e5;
-    --accent-ink: #86b6ef;
-    --accent-bg: rgba(57, 135, 229, .16);
-    --nous: #d95926;
-    --nous-ink: #f19a72;
-    --nous-bg: rgba(217, 89, 38, .16);
-    --win-bg: rgba(12, 163, 12, .2);
-    --win-ink: #74d474;
-    --loss-bg: rgba(208, 59, 59, .22);
-    --loss-ink: #f29393;
-    --warn-bg: rgba(250, 178, 25, .16);
-    --warn-ink: #f4c55a;
-    --piste: #2b2d32;
-    --ombre: 0 1px 2px rgba(0, 0, 0, .3);
-  }
-}
+/* Le theme clair est le theme par defaut, quel que soit le reglage de
+   l'appareil. Le theme sombre ne s'applique que si le visiteur le choisit
+   avec le bouton du bandeau (son choix est retenu sur son appareil). */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #0d0e10;
@@ -1203,7 +1176,7 @@ window.addEventListener('scroll', cacher, { passive: true, capture: true });
 
 // ---------- Theme ----------
 const racine = document.documentElement, boutonTheme = document.getElementById('theme');
-const estSombre = () => racine.dataset.theme ? racine.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const estSombre = () => racine.dataset.theme === 'dark';
 const majTheme = () => { boutonTheme.innerHTML = ic(estSombre() ? 'soleil' : 'lune'); };
 try { const t = localStorage.getItem('volley-theme'); if (t === 'light' || t === 'dark') racine.dataset.theme = t; } catch (e) { /* stockage indisponible */ }
 boutonTheme.addEventListener('click', () => {
