@@ -7,11 +7,10 @@ name: Actualiser et publier le tableau
 
 on:
   schedule:
-    # Heures en UTC, volontairement hors des heures rondes (moins de retard).
+    # Trois matins par semaine : mardi (2), vendredi (5) et dimanche (0).
+    # Heure en UTC, volontairement hors des heures rondes (moins de retard) :
     # 05:17 UTC = 06:17 a Paris l'hiver, 07:17 l'ete.
-    - cron: "17 5 * * *"
-    # 21:47 UTC = 22:47 a Paris l'hiver, 23:47 l'ete : apres les matchs du soir.
-    - cron: "47 21 * * *"
+    - cron: "17 5 * * 0,2,5"
   # Bouton « Run workflow » dans l'onglet Actions, pour actualiser a la demande.
   workflow_dispatch:
   push:
